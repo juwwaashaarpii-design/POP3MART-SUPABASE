@@ -4,9 +4,25 @@ const allowed=new Set(['light','dark','system']);
 let preference='light';
 try {const saved=localStorage.getItem(key);if(allowed.has(saved))preference=saved;}catch(_){}
 const media=window.matchMedia('(prefers-color-scheme: dark)');
+let themeAnimationTimeout;
+let hasInitialized = false;
 function apply(pref){
   preference=allowed.has(pref)?pref:'light';
-  document.documentElement.dataset.theme=preference==='system'?(media.matches?'dark':'light'):preference;
+  const nextTheme = preference==='system'?(media.matches?'dark':'light'):preference;
+  const root = document.documentElement;
+  const changed = root.dataset.theme !== nextTheme;
+  const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hasInitialized && changed && allowMotion) {
+    // Set transition styles before updating the theme, without page-load flash.
+    root.classList.add('theme-animating');
+    clearTimeout(themeAnimationTimeout);
+    void root.offsetWidth; // Let the browser register transition styles first.
+    root.dataset.theme = nextTheme;
+    themeAnimationTimeout = setTimeout(() => root.classList.remove('theme-animating'), 520);
+  } else {
+    root.dataset.theme = nextTheme;
+  }
+  hasInitialized = true;
   try {localStorage.setItem(key,preference);}catch(_){}
   document.querySelectorAll('[data-theme-select]').forEach(el=>el.value=preference);
   document.querySelectorAll('[data-theme-toggle]').forEach(el=>{

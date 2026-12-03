@@ -17,7 +17,7 @@ if (context) {
   cartNav.innerHTML='<i aria-hidden="true" class="bi bi-cart3"></i><span>My Cart</span><span class="cart-count-badge" data-cart-count>0</span>';
   shopLink?.after(cartNav);
   if(document.body.dataset.page==='cart') {
-    document.querySelectorAll('.sidebar .nav-link.active').forEach(el=>{el.classList.remove('active');el.removeAttribute('aria-current');});
+    document.querySelectorAll('.sidebar .nav-link.active, .sidebar .nav-link[aria-current="page"]').forEach(el=>{el.classList.remove('active');el.removeAttribute('aria-current');});
     cartNav.classList.add('active');cartNav.setAttribute('aria-current','page');
   }
   const actions=document.querySelector('.topbar-actions');

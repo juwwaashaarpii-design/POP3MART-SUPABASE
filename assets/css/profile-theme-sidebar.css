@@ -161,3 +161,204 @@ html[data-theme="dark"] .buyer-page .panel .yellow-btn{color:#171717!important}
 html[data-theme="dark"] .admin-page .panel .blue-btn,
 html[data-theme="dark"] .buyer-page .panel .blue-btn{color:#fff!important}
 @media(prefers-reduced-motion:reduce){.sidebar,.main,.avatar-upload-label,.avatar-remove-btn,.theme-quick-toggle{transition:none!important}}
+
+
+/* ==============================================================
+   POP-3 MART | 2026-12-03: Sales chart and more contrasted Dark Mode
+   Light Mode is not modified. The yellow navigation delay is retained.
+   ============================================================== */
+/* Admin sales bar chart */
+.admin-page .sales-panel-heading{gap:20px;align-items:center}
+.admin-page .sales-panel-heading h2{display:flex;align-items:center;gap:9px}
+.admin-page .sales-panel-heading h2 i{color:var(--comic-red)}
+.admin-page .sales-period-control{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;font-weight:900}
+.admin-page .sales-period-control select{padding:9px 12px;max-width:100%;background:var(--comic-white);color:var(--comic-black);border:2px solid var(--comic-black);border-radius:4px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--comic-yellow)}
+.admin-page .sales-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:25px}
+.admin-page .sales-summary-item{background:#f7f0dc;border:2px solid var(--comic-black);padding:14px 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.admin-page .sales-summary-item span{font-size:11px;letter-spacing:.35px;text-transform:uppercase;font-weight:900;color:#595959}
+.admin-page .sales-summary-item strong{font:700 clamp(20px,2.8vw,28px)/1.2 'Oswald',Impact,sans-serif;color:var(--comic-black);overflow-wrap:anywhere}
+.admin-page .sales-chart{display:flex;flex-direction:column;gap:17px;min-height:72px}
+.admin-page .sales-chart-row{display:grid;grid-template-columns:minmax(110px,230px) minmax(100px,1fr) minmax(110px,148px);align-items:center;gap:15px}
+.admin-page .sales-item-title{display:flex;align-items:center;gap:10px;min-width:0;font-size:13px;font-weight:900}
+.admin-page .sales-item-title span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-page .sales-rank{flex:0 0 28px;width:28px;height:28px;background:var(--comic-yellow);color:#171717;border:2px solid #171717;display:grid;place-items:center;font-size:12px}
+.admin-page .sales-bar-track{height:24px;background:#e4e0d7;border:2px solid #171717;overflow:hidden;position:relative}
+.admin-page .sales-bar-fill{height:100%;background:linear-gradient(90deg,#f3ca3b 0%,#ed8743 72%,#db5345 100%);border-right:2px solid #171717;transform-origin:left center;animation:pop3-sales-grow .62s cubic-bezier(.23,1,.32,1) both}
+@keyframes pop3-sales-grow{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+.admin-page .sales-chart-amount{text-align:right;display:flex;flex-direction:column;gap:2px}
+.admin-page .sales-chart-amount strong{font-size:13px}
+.admin-page .sales-chart-amount small{font-size:11px;color:var(--gray);font-weight:800}
+.admin-page .sales-chart-caption{font-size:11px;line-height:1.6;color:var(--gray);margin:20px 0 0;font-weight:750}
+.admin-page .sales-empty{border:2px dashed #aaa;min-height:95px;display:flex;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;color:var(--gray);font-weight:800;font-size:13px}
+.admin-page .sales-empty i{font-size:22px;color:var(--comic-yellow-dark)}
+.admin-page .sales-error{color:#b12c2c}
+@media(max-width:880px){.admin-page .sales-chart-row{grid-template-columns:minmax(95px,165px) minmax(80px,1fr) minmax(85px,110px);gap:10px}}
+@media(max-width:600px){.admin-page .sales-summary{grid-template-columns:1fr}.admin-page .sales-chart-row{grid-template-columns:1fr 90px;gap:7px 10px}.admin-page .sales-item-title{grid-column:1/-1}.admin-page .sales-bar-track{grid-column:1}.admin-page .sales-chart-amount{grid-column:2}.admin-page .sales-panel-heading{align-items:flex-start;flex-direction:column}}
+
+/* Dark Mode palette: warm graphite canvas + purple-charcoal sidebar,
+   grey panels, crisp cream lettering and gold accents. */
+html[data-theme="dark"]{
+  --paper:#18191d;--comic-paper:#18191d;
+  --white:#30343b;--comic-white:#30343b;
+  --gray:#c7c9d0;--comic-gray:#d2d3d7;
+}
+html[data-theme="dark"] body{background-color:#18191d;background-image:radial-gradient(rgba(245,223,177,.095) 1px,transparent 1px);color:#fbf6e9}
+html[data-theme="dark"] .buyer-page .sidebar,
+html[data-theme="dark"] .admin-page .sidebar{
+  background-color:#362b42!important;background-image:none!important;
+  color:#f8f3f7;border-right-color:#d0a73b;
+  box-shadow:5px 0 0 #101015;
+}
+html[data-theme="dark"] .sidebar .menu-title{color:#ffd95b}
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:not(.active),
+html[data-theme="dark"] .admin-page .sidebar .nav-link:not(.active){color:#f0edf5}
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:not(.active) i,
+html[data-theme="dark"] .admin-page .sidebar .nav-link:not(.active) i{color:#f9d66f}
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:hover:not(.active),
+html[data-theme="dark"] .admin-page .sidebar .nav-link:hover:not(.active),
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:focus-visible,
+html[data-theme="dark"] .admin-page .sidebar .nav-link:focus-visible{background:#f4c430;color:#171717;border-color:#171717}
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:hover:not(.active) i,
+html[data-theme="dark"] .admin-page .sidebar .nav-link:hover:not(.active) i{color:#171717}
+html[data-theme="dark"] .buyer-page .sidebar .nav-link.active,
+html[data-theme="dark"] .admin-page .sidebar .nav-link.active{background:#f4c430;color:#171717;border-color:#171717}
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .user-chip,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] dialog,
+html[data-theme="dark"] .notice-popover{background-color:#30343b;color:#fbf6eb}
+html[data-theme="dark"] .admin-page .sales-summary-item{background:#423b36;border-color:#b3a078}
+html[data-theme="dark"] .admin-page .sales-summary-item span{color:#dbd0ba}
+html[data-theme="dark"] .admin-page .sales-summary-item strong{color:#fff2d2}
+html[data-theme="dark"] .admin-page .sales-period-control select{background:#24262b;color:#fbf6eb;border-color:#dfc174}
+html[data-theme="dark"] .admin-page .sales-bar-track{background:#55505c;border-color:#bca26f}
+html[data-theme="dark"] .admin-page .sales-chart-amount small,
+html[data-theme="dark"] .admin-page .sales-chart-caption{color:#d3d0d4}
+html[data-theme="dark"] .admin-page .sales-empty{color:#e3dfe8;border-color:#7e7a85}
+html[data-theme="dark"] .admin-page .sales-error{color:#ffb3af}
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .filter-control,
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .global-search-form,
+html[data-theme="dark"] .theme-setting-row select{background-color:#24262b;color:#f8f3e9}
+html[data-theme="dark"] .avatar-edit,
+html[data-theme="dark"] .theme-setting-row{background:#3d3942}
+html[data-theme="dark"] .admin-page .mini-order,
+html[data-theme="dark"] .order-card,
+html[data-theme="dark"] .checkout-form,
+html[data-theme="dark"] .checkout-product,
+html[data-theme="dark"] .payment-method-card,
+html[data-theme="dark"] .buyer-page .product-card,
+html[data-theme="dark"] .buyer-page .empty-state,
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .buyer-page .profile-form,
+html[data-theme="dark"] .buyer-page .collection-tile{background:#34363d;color:#f9f4ea}
+html[data-theme="dark"] .admin-page .mini-order:hover,
+html[data-theme="dark"] .order-card:hover{background:#48404c}
+
+/* Small animated dissolve of light/dark colors, only on a user theme switch.
+   The initial page render is immediate, to avoid flashes. */
+html.theme-animating body,
+html.theme-animating .sidebar,
+html.theme-animating .topbar,
+html.theme-animating .panel,
+html.theme-animating .stat-card,
+html.theme-animating .user-chip,
+html.theme-animating .product-card,
+html.theme-animating .theme-setting-row,
+html.theme-animating .avatar-edit,
+html.theme-animating .sidebar .nav-link,
+html.theme-animating .search-box,
+html.theme-animating .global-search-form,
+html.theme-animating input,
+html.theme-animating select,
+html.theme-animating textarea,
+html.theme-animating .sales-summary-item,
+html.theme-animating .sales-bar-track,
+html.theme-animating .order-card,
+html.theme-animating .empty-state{
+  transition-property:background-color,color,border-color,box-shadow;
+  transition-duration:.46s;
+  transition-timing-function:cubic-bezier(.2,.72,.22,1);
+}
+html.theme-animating .theme-quick-toggle i{animation:pop3-theme-icon .5s ease both}
+@keyframes pop3-theme-icon{0%{transform:scale(.8) rotate(-18deg)}65%{transform:scale(1.14) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){
+ html.theme-animating body,
+ html.theme-animating .sidebar,
+ html.theme-animating .topbar,
+ html.theme-animating .panel,
+ html.theme-animating .stat-card,
+ html.theme-animating .user-chip,
+ html.theme-animating .product-card,
+ html.theme-animating input,
+ html.theme-animating select,
+ html.theme-animating textarea,
+ html.theme-animating .sales-summary-item,
+ html.theme-animating .sales-bar-track{transition:none!important}
+ html.theme-animating .theme-quick-toggle i,.admin-page .sales-bar-fill{animation:none!important}
+}
+
+/* ============================================================
+   POP-3 MART | 2026-12-03: RED SIDEBAR HOVER + DARK LOGO CONTRAST
+   Scope: Buyer/Admin sidebar ONLY.
+   - Active item and hovered item are red; other items remain transparent.
+   - Existing ~1.05s hover delay, animation, collapse and colors
+     elsewhere are intentionally unchanged.
+   ============================================================ */
+.buyer-page .sidebar .nav-link:hover,
+.admin-page .sidebar .nav-link:hover,
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:hover,
+html[data-theme="dark"] .admin-page .sidebar .nav-link:hover {
+  background-color: #d62828 !important;
+  color: #fffdf5 !important;
+  border-color: #171717 !important;
+  transform: translateX(4px);
+  box-shadow: 4px 4px 0 #171717;
+}
+.buyer-page .sidebar .nav-link:hover i,
+.admin-page .sidebar .nav-link:hover i,
+html[data-theme="dark"] .buyer-page .sidebar .nav-link:hover i,
+html[data-theme="dark"] .admin-page .sidebar .nav-link:hover i {
+  color: #fffdf5 !important;
+}
+/* The base logo span relies on --white, which becomes dark in dark mode. */
+html[data-theme="dark"] .buyer-page .sidebar .logo span,
+html[data-theme="dark"] .admin-page .sidebar .logo span {
+  color: #fff8e7 !important;
+  text-shadow: 3px 3px 0 #151118;
+}
+
+/* ============================================================
+   POP-3 MART | 2026-12-03 | ACTIVE SIDEBAR = PERMANENT RED
+   Only sidebar item current on each page. Buyer + Admin.
+   Keep delayed red hover, light/dark logo, and all other UI.
+   ============================================================ */
+.buyer-page .sidebar .nav-link.active,
+.admin-page .sidebar .nav-link.active,
+.buyer-page .sidebar .nav-link[aria-current="page"],
+.admin-page .sidebar .nav-link[aria-current="page"],
+html[data-theme="dark"] .buyer-page .sidebar .nav-link.active,
+html[data-theme="dark"] .admin-page .sidebar .nav-link.active,
+html[data-theme="dark"] .buyer-page .sidebar .nav-link[aria-current="page"],
+html[data-theme="dark"] .admin-page .sidebar .nav-link[aria-current="page"] {
+  background-color: #d62828 !important;
+  color: #fffdf5 !important;
+  border-color: #171717 !important;
+  box-shadow: 4px 4px 0 #171717;
+}
+.buyer-page .sidebar .nav-link.active i,
+.admin-page .sidebar .nav-link.active i,
+.buyer-page .sidebar .nav-link.active svg,
+.admin-page .sidebar .nav-link.active svg,
+.buyer-page .sidebar .nav-link[aria-current="page"] i,
+.admin-page .sidebar .nav-link[aria-current="page"] i,
+html[data-theme="dark"] .buyer-page .sidebar .nav-link.active i,
+html[data-theme="dark"] .admin-page .sidebar .nav-link.active i,
+html[data-theme="dark"] .buyer-page .sidebar .nav-link[aria-current="page"] i,
+html[data-theme="dark"] .admin-page .sidebar .nav-link[aria-current="page"] i {
+  color: #fffdf5 !important;
+}
